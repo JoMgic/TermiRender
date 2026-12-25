@@ -16,8 +16,8 @@ public class Main extends JFrame implements KeyListener {
         // System.out.println(Console.computeImage(veclist));
         // System.out.println(Console.computeImage(Matrix3x3f.turnY(veclist, -45)));
         veclist = new ArrayList<>();
-        Blueprints.addFighter(veclist, false);
-        //Blueprints.addChristmasTree(veclist, true);
+        ModelLoader.addModel("./models/fighter.csv", false, veclist);
+        
         System.out.println(Console.computeImage(veclist));
         //System.out.println(veclist.size() + " Anzahl Vektoren");
 
