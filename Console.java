@@ -26,7 +26,9 @@ public class Console {
         //return '.';
         ////return alphabet[(int) (vec.getZ() / 10)];
         
-        if(entfernung < 0) return getValue(Vektor3f.multiply(-1, vec));
+        if (entfernung < 0) {
+            return getValue(Vektor3f.multiply(-1, vec));
+        }
         if (entfernung > 50) {
             return '@';
         }
@@ -71,6 +73,7 @@ public class Console {
                     //bild[(int) vec.getY()][(int) vec.getX()] = 'x';
                 }
                 bild[(int) vec.getY()][(int) vec.getX()] = getValue(vec);
+                //write(getValue(vec), (int) vec.getY(), (int) vec.getX());
             }
         }
         for (int y = 0; y < HEIGHT; y++) {
@@ -80,6 +83,22 @@ public class Console {
             res += "\n";
         }
         return res;
+    }
+
+    public final static void write(char c, int y, int x) {
+        {
+            String res = "\033[" + y + ";" + x + "H";
+            System.out.print(res);
+        }
+        System.out.print(c);
+    }
+
+    public final static void write(ArrayList<Vektor3f> veclist) {
+        for (Vektor3f vec : veclist) {
+            if (vec.getY() >= 0 && vec.getX() >= 0 && vec.getY() < HEIGHT && vec.getX() < WIDTH) {
+                write(getValue(vec), (int) vec.getY(), (int) vec.getX());
+            }
+        }
     }
 
 }
