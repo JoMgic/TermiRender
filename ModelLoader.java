@@ -10,10 +10,7 @@ public class ModelLoader {
         File myObj = new File(name);
         try (Scanner myReader = new Scanner(myObj)) {
             while (myReader.hasNextLine()) {
-                String s = myReader.nextLine();
-                System.out.println(s);
-
-                veclist.add(extractVec(s));
+                veclist.add(extractVec(myReader.nextLine()));
             }
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
