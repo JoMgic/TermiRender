@@ -42,34 +42,24 @@ public class Vektor3f {
         this.z = z;
     }
 
-    @Override
-    public int hashCode() {
-        int hash = 7;
-        hash = 37 * hash + Float.floatToIntBits(this.x);
-        hash = 37 * hash + Float.floatToIntBits(this.y);
-        hash = 37 * hash + Float.floatToIntBits(this.z);
-        return hash;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    public boolean equals(Vektor3f vec) {
+        double epsilon = 0.00001;
+        if (this == vec) {
             return true;
         }
-        if (obj == null) {
+        if (vec == null) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        if (vec instanceof Vektor3f) {
             return false;
         }
-        final Vektor3f other = (Vektor3f) obj;
-        if (Float.floatToIntBits(this.x) != Float.floatToIntBits(other.x)) {
+        if (Math.abs(x - vec.getX()) > epsilon) {
             return false;
         }
-        if (Float.floatToIntBits(this.y) != Float.floatToIntBits(other.y)) {
+        if (Math.abs(y - vec.getY()) > epsilon) {
             return false;
         }
-        return Float.floatToIntBits(this.z) == Float.floatToIntBits(other.z);
+        return Math.abs(x - vec.getX()) > epsilon;
     }
 
     public final void add(Vektor3f vec1) {
@@ -149,5 +139,4 @@ public class Vektor3f {
         }
         return veclist;
     }
-
 }
