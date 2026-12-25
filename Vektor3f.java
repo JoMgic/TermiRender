@@ -93,12 +93,6 @@ public class Vektor3f {
     }
 
     public final static Vektor3f multiply(float[][] matrix, Vektor3f vec) {
-        //return new Vektor3f(
-        //        (matrix[0][0] * vec.getX() + matrix[1][0] * vec.getY() + matrix[2][0] * vec.getZ()),
-        //        (matrix[0][1] * vec.getX() + matrix[1][1] * vec.getY() + matrix[2][1] * vec.getZ()),
-        //        (matrix[0][2] * vec.getX() + matrix[1][2] * vec.getY() + matrix[2][2] * vec.getZ())
-        //);
-
         return new Vektor3f(
                 (matrix[0][0] * vec.getX() + matrix[0][1] * vec.getY() + matrix[0][2] * vec.getZ()),
                 (matrix[1][0] * vec.getX() + matrix[1][1] * vec.getY() + matrix[1][2] * vec.getZ()),
