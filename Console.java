@@ -16,15 +16,6 @@ public class Console {
      */
     private final static char getValue(Vektor3f vec) {
         int entfernung = (int) vec.getZ();
-        //if(entfernung > 50) return '#';
-        //if(entfernung > 43) return '%';
-        //if(entfernung > 36) return '=';
-        //if(entfernung > 29) return '+';
-        //if(entfernung > 22) return '~';
-        //if(entfernung > 15) return '-';
-        //if(entfernung > 8) return '\'';
-        //return '.';
-        ////return alphabet[(int) (vec.getZ() / 10)];
         
         if (entfernung < 0) {
             return getValue(Vektor3f.multiply(-1, vec));
