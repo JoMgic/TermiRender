@@ -42,24 +42,24 @@ public class Vektor3f {
         this.z = z;
     }
 
-    public boolean equals(Vektor3f vec) {
+    /**    (non-Javadoc)
+     * absichtliches nutzen eines Fehlers epsilon. 
+     * @see java.lang.Object#equals(java.lang.Object)
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null)                    return false;
+        if (!(obj instanceof Vektor3f))     return false;
+        if (this == obj)                    return true;
+        
         double epsilon = 0.00001;
-        if (this == vec) {
-            return true;
-        }
-        if (vec == null) {
+        if (Math.abs(x - ((Vektor3f)obj).getX()) > epsilon) {
             return false;
         }
-        if (vec instanceof Vektor3f) {
+        if (Math.abs(y - ((Vektor3f)obj).getY()) > epsilon) {
             return false;
         }
-        if (Math.abs(x - vec.getX()) > epsilon) {
-            return false;
-        }
-        if (Math.abs(y - vec.getY()) > epsilon) {
-            return false;
-        }
-        return Math.abs(x - vec.getX()) > epsilon;
+        return Math.abs(z - ((Vektor3f)obj).getZ()) > epsilon;
     }
 
     public final void add(Vektor3f vec1) {
@@ -138,5 +138,14 @@ public class Vektor3f {
             veclist.set(i, turnX(veclist.get(i), angle));
         }
         return veclist;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        hash = 43 * hash + Float.floatToIntBits(this.x);
+        hash = 43 * hash + Float.floatToIntBits(this.y);
+        hash = 43 * hash + Float.floatToIntBits(this.z);
+        return hash;
     }
 }
