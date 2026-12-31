@@ -6,8 +6,6 @@ public class Console {
     public static final int WIDTH = 120;
     public static final int HEIGHT = 35;
 
-    private static char[] alphabet = new char[]{'#', '=', '+', '~', '-', '.'};
-
     /**
      * # = + ~ - .
      *
